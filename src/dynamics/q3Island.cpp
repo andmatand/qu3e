@@ -46,7 +46,7 @@ void q3Island::Solve( )
 
 		if ( body->m_flags & q3Body::eDynamic )
 		{
-			body->ApplyLinearForce( m_gravity * body->m_gravityScale );
+			body->ApplyLinearForce( m_gravity * body->m_gravityScale * body->m_mass );
 
 			// Calculate world space intertia tensor
 			q3Mat3 r = body->m_tx.rotation;

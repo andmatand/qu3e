@@ -189,7 +189,7 @@ void q3Body::RemoveAllBoxes( )
 //--------------------------------------------------------------------------------------------------
 void q3Body::ApplyLinearForce( const q3Vec3& force )
 {
-	m_force += force * m_mass;
+	m_force += force;
 
 	SetToAwake( );
 }
@@ -197,7 +197,7 @@ void q3Body::ApplyLinearForce( const q3Vec3& force )
 //--------------------------------------------------------------------------------------------------
 void q3Body::ApplyForceAtWorldPoint( const q3Vec3& force, const q3Vec3& point )
 {
-	m_force += force * m_mass;
+	m_force += force;
 	m_torque += q3Cross( point - m_worldCenter, force );
 
 	SetToAwake( );
